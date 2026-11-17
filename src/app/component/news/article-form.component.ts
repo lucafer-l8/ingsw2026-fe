@@ -6,7 +6,7 @@ import { Article } from "../../model/article.model";
 import { ArticleService } from "../../service/article.service";
 
 @Component({
-  selector: 'app-root',
+  selector: 'app-article-form',
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './article-form.component.html',
