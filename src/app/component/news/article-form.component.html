@@ -10,9 +10,9 @@
       <input name="text" [(ngModel)]="article.text" required />
     </label>
 
-    <button type="button" [disabled]="form.invalid">
+    <button type="submit" [disabled]="form.invalid">
       {{ edit ? 'Conferma' : 'Salva'}}
     </button>
-    <button type="submit" (click)="cancel()" class="cancel-link">Annulla</button>
+    <button type="button" (click)="cancel()" class="cancel-link">Annulla</button>
   </form>
 </section>
