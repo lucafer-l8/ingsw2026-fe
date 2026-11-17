@@ -3,7 +3,7 @@ export interface Game {
   barcode: string;
   title: string;
   subtitle: string;
-  descriptione: string;
+  description: string;
   genre: string;
   minPlayers: number;
   maxPlayers: number;
