@@ -1,0 +1,63 @@
+<section class="game-form">
+  <h2>{{ edit ? 'Edit game' : 'New game' }}</h2>
+
+  <form #form="ngForm" (ngSubmit)="save()">
+    <label>Codice a barre:
+      <input name="barcode" [(ngModel)]="game.barcode" required/>
+    </label>
+
+    <label>Titolo:
+      <input name="title" [(ngModel)]="game.title" required/>
+    </label>
+
+    <label>Sottotitolo:
+      <input name="title" [(ngModel)]="game.subtitle" />
+    </label>
+
+    <label>Descrizione:
+      <input name="description" [(ngModel)]="game.description" />
+    </label>
+
+    <label>Genere:
+      <select name="genre" [(ngModel)]="game.description">
+        <option value="fantasy">Fantasy</option>
+        <option value="horror">Horror</option>
+        <option value="sci-fi">Fantascienza</option>
+        <option value="other">Altro</option>
+      </select>
+    </label>
+
+    <label>Numero minimo di giocatori:
+      <input name="min-players" [(ngModel)]="game.minPlayers" type="number" />
+    </label>
+
+    <label>Numero massimo di giocatori:
+      <input name="max-players" [(ngModel)]="game.maxPlayers" type="number" />
+    </label>
+
+    <label>Età minima consigliata:
+      <input name="min-age" [(ngModel)]="game.minAge" type="number" />
+    </label>
+
+    <label>Durata di una partita:
+      <input name="duration" [(ngModel)]="game.duration" type="time" />
+    </label>
+
+    <label>Numero di copie disponibili:
+      <input name="copies" [(ngModel)]="game.copies" type="number" />
+    </label>
+
+    <label>Espansione di:
+      <select name="main-game-barcode" [(ngModel)]="game.mainGameBarcode">
+        @for (game of this.existing; track game.barcode) {
+          <option value="{{game.barcode}}">{{ game.title }}</option>
+        }
+      </select>
+    </label>
+
+    <button type="submit" [disabled]="form.invalid">
+      {{ edit ? 'Conferma modifiche' : 'Salva' }}
+    </button>
+    <button type="button" (click)="cancel()" class="cancel-link" >Annulla</button>
+  </form>
+</section>
